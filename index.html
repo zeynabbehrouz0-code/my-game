@@ -1,463 +1,275 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ماجراجویی مواد اطراف ما</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 22px 14px 36px;
-      color: #293650;
-      font-family: Tahoma, Arial, sans-serif;
-      text-align: center;
-      background:
-        radial-gradient(circle at 8% 12%, #ffe3a3 0 9px, transparent 10px),
-        radial-gradient(circle at 92% 20%, #bce8ff 0 11px, transparent 12px),
-        linear-gradient(145deg, #fff9e9, #edf6ff 58%, #f4edff);
-    }
-
-    main { width: min(100%, 900px); margin: auto; }
-
-    .hero {
-      padding: 22px 16px;
-      border: 4px solid white;
-      border-radius: 28px;
-      background: linear-gradient(135deg, #fff, #fff5d9);
-      box-shadow: 0 7px 0 #e7dcc5, 0 12px 28px #33446618;
-    }
-
-    .hero-icon {
-      display: inline-grid;
-      width: 66px;
-      height: 66px;
-      place-items: center;
-      border-radius: 22px;
-      background: #e6f2ff;
-      font-size: 38px;
-      transform: rotate(-5deg);
-    }
-
-    h1 {
-      margin: 10px 0;
-      color: #315da7;
-      font-size: clamp(1.7rem, 6vw, 2.5rem);
-    }
-
-    .subtitle { margin: 0; color: #566780; line-height: 1.9; }
-
-    .how-to {
-      margin: 17px 0;
-      padding: 12px;
-      border: 2px dashed #c9abea;
-      border-radius: 18px;
-      background: #f8f0ff;
-      color: #62449c;
-      font-weight: bold;
-      line-height: 1.8;
-    }
-
-    .status {
-      margin: 16px 0;
-      padding: 15px;
-      border: 2px solid #dce8fa;
-      border-radius: 20px;
-      background: white;
-      box-shadow: 0 5px 0 #e5ebf5;
-    }
-
-    #message {
-      min-height: 30px;
-      margin: 0 0 10px;
-      color: #315da7;
-      font-weight: bold;
-      line-height: 1.8;
-    }
-
-    .score-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 9px;
-      font-weight: bold;
-    }
-
-    #score { color: #8a5b00; }
-    #progressText { color: #68748a; font-size: .9rem; }
-
-    .progress-track {
-      height: 14px;
-      overflow: hidden;
-      border: 2px solid #e3eaf4;
-      border-radius: 20px;
-      background: #f0f3f8;
-    }
-
-    #progressBar {
-      width: 0;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #77d99a, #27a66b);
-      transition: width .3s ease;
-    }
-
-    .section-title { margin: 24px 0 10px; color: #3c4f70; }
-
-    #cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin: 14px 0 24px;
-      padding: 15px;
-      border: 3px dashed #b8c9e5;
-      border-radius: 24px;
-      background: #ffffffc9;
-    }
-
-    .card {
-      display: flex;
-      min-height: 74px;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 8px;
-      border: 2px solid #e9c45d;
-      border-radius: 17px;
-      background: linear-gradient(145deg, #fff9df, #ffedb5);
-      box-shadow: 0 4px 0 #e8cf8b;
-      color: #493916;
-      font: inherit;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .15s ease;
-    }
-
-    .card:hover { transform: translateY(-3px); }
-    .card.selected {
-      border-color: #4384ed;
-      background: #e7f1ff;
-      box-shadow: 0 4px 0 #b1cdf4;
-      color: #234f94;
-      transform: translateY(-2px);
-    }
-
-    .card-emoji { font-size: 1.5rem; }
-
-    .columns {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 13px;
-    }
-
-    .column {
-      min-height: 205px;
-      padding: 13px 9px;
-      border: 3px solid;
-      border-radius: 22px;
-      background: white;
-      cursor: pointer;
-      transition: .15s ease;
-    }
-
-    .column:hover, .column.target { transform: translateY(-3px); }
-
-    .column[data-type="جامد"] {
-      border-color: #e4bd76;
-      background: linear-gradient(#fff9ed, white);
-    }
-
-    .column[data-type="مایع"] {
-      border-color: #81c9ed;
-      background: linear-gradient(#effaff, white);
-    }
-
-    .column[data-type="گاز"] {
-      border-color: #a9d987;
-      background: linear-gradient(#f5ffed, white);
-    }
-
-    .category-icon { font-size: 35px; }
-
-    .column h2 { margin: 5px 0; font-size: 1.2rem; }
-    .column[data-type="جامد"] h2 { color: #8a5727; }
-    .column[data-type="مایع"] h2 { color: #1477ae; }
-    .column[data-type="گاز"] h2 { color: #4d842e; }
-
-    .category-hint {
-      min-height: 38px;
-      margin: 4px 0 10px;
-      color: #627087;
-      font-size: .84rem;
-      line-height: 1.6;
-    }
-
-    .column-count {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 20px;
-      background: #ffffffc9;
-      color: #53627a;
-      font-size: .8rem;
-      font-weight: bold;
-    }
-
-    .column .card {
-      display: inline-flex;
-      min-height: 43px;
-      margin: 4px 2px;
-      padding: 7px;
-      font-size: .85rem;
-      cursor: default;
-      box-shadow: 0 2px 0 #e8cf8b;
-    }
-
-    .column .card:hover { transform: none; }
-    .column .card-emoji { font-size: 1.1rem; }
-
-    #restart {
-      margin-top: 22px;
-      padding: 12px 22px;
-      border: 0;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #477fe0, #7554c8);
-      box-shadow: 0 5px 0 #344e9b;
-      color: white;
-      font: inherit;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    #restart:hover { filter: brightness(1.07); transform: translateY(-2px); }
-    #restart:active { transform: translateY(2px); box-shadow: 0 2px 0 #344e9b; }
-
-    button:focus-visible, .column:focus-visible {
-      outline: 3px solid #263653;
-      outline-offset: 3px;
-    }
-
-    @media (max-width: 620px) {
-      body { padding: 12px 9px 28px; }
-      #cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 11px; }
-      .columns { gap: 8px; }
-      .column { min-height: 190px; padding: 10px 5px; }
-      .column h2 { font-size: 1rem; }
-      .category-hint { font-size: .75rem; }
-      .card { font-size: .9rem; }
-      .column .card { font-size: .75rem; }
-    }
-
-    @media (max-width: 380px) {
-      .columns { grid-template-columns: 1fr; }
-      .column { min-height: 145px; }
-      .category-hint { min-height: auto; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازی مواد اطراف ما</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 12px 36px;font-family:Tahoma,Arial,sans-serif;text-align:center;color:#293650;background:linear-gradient(140deg,#fff8e8,#edf6ff 60%,#f5edff)}
+main{width:min(100%,850px);margin:auto}
+.panel{margin:14px 0;padding:18px;border:3px solid white;border-radius:22px;background:#ffffffed;box-shadow:0 6px 0 #dfe7f2}
+h1{color:#315da7;font-size:clamp(1.7rem,6vw,2.5rem)}
+p{line-height:1.8}
+input{width:min(100%,330px);padding:12px;border:2px solid #cbd8ec;border-radius:12px;font:inherit}
+button{padding:10px 16px;border:0;border-radius:12px;background:#315da7;color:white;font:inherit;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+#message,#welcome{min-height:28px;font-weight:bold;line-height:1.8}
+#welcome{color:#ae4545}
+.helper{color:#69768a;font-size:.88rem}
+.visitors{margin-top:12px;padding:12px;border:2px dashed #c8d6eb;border-radius:15px;background:#f7faff;text-align:right}
+.visitors h3{margin:0 0 7px;color:#45628c}
+#visitorList{margin:0;padding-right:22px;line-height:1.9}
+.instructions{padding:10px;border-radius:13px;background:#f4efff;color:#604897;font-weight:bold}
+#cards,.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#cards{padding:12px;border:2px dashed #b9cbe5;border-radius:17px;background:#ffffffb8}
+.card{min-height:55px;padding:9px 5px;border:2px solid #e5c15f;border-radius:13px;background:#fff5d5;color:#493916;font:inherit;font-weight:bold;cursor:pointer;transition:.2s}
+.card.selected{border-color:#4384ed;background:#e4f0ff;color:#234f94;transform:scale(1.04)}
+.columns{margin-top:12px}
+.column{min-height:165px;padding:10px 6px;border:3px solid #d8e2f2;border-radius:17px;background:white;cursor:pointer;transition:.2s}
+.column h2{margin:5px 0;font-size:1.1rem}
+.column[data-type="جامد"]{border-color:#e5bd72}
+.column[data-type="مایع"]{border-color:#83c9ed}
+.column[data-type="گاز"]{border-color:#a9d987}
+.icon{font-size:30px}
+.hint{min-height:42px;margin:5px 0;color:#65728a;font-size:.8rem;line-height:1.5}
+.column .card{display:inline-block;min-height:0;margin:3px;padding:6px;font-size:.8rem;cursor:default}
+.shake{animation:shake .38s ease}
+.correct{animation:pop .45s ease}
+.wrong{animation:wobble .45s ease}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@keyframes pop{45%{transform:scale(1.12) rotate(-3deg)}75%{transform:scale(.96)}}
+@keyframes wobble{25%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+@media(max-width:520px){.panel{padding:13px 9px}.columns,#cards{gap:6px}.column{padding:8px 3px}.hint{font-size:.73rem}.card{font-size:.88rem}}
+</style>
 </head>
-
 <body>
-  <main>
-    <header class="hero">
-      <div class="hero-icon" aria-hidden="true">🔬</div>
-      <h1>ماجراجویی مواد اطراف ما</h1>
-      <p class="subtitle">کارآگاه کوچولو، آمادهٔ کشف دنیای مواد هستی؟</p>
-    </header>
+<main>
+  <section class="panel">
+    <div class="icon">🧪🌈</div>
+    <h1>ماجراجویی مواد اطراف ما</h1>
+    <p>اول اسمت را بنویس، بعد کارت‌ها را در دستهٔ درست بگذار!</p>
 
-    <p class="how-to">🎯 یک کارت را انتخاب کن، بعد دستهٔ مناسب را لمس کن!</p>
+    <form id="nameForm">
+      <label for="playerName">اسم بازیکن:</label><br>
+      <input id="playerName" maxlength="20" autocomplete="given-name" placeholder="مثلاً سارا" required>
+      <button type="submit">ورود به بازی 🚀</button>
+    </form>
+    <p id="welcome" aria-live="polite"></p>
 
-    <section class="status" aria-label="وضعیت بازی">
-      <p id="message" aria-live="polite">یکی از کارت‌ها را انتخاب کن تا بازی شروع شود! 🌟</p>
-      <div class="score-line">
-        <span id="score">⭐ درست: ۰ از ۱۲</span>
-        <span id="progressText">۰٪ کامل شده</span>
-      </div>
-      <div class="progress-track">
-        <div id="progressBar"></div>
-      </div>
-    </section>
+    <div class="visitors">
+      <h3>👋 بازیکنانی که آمده‌اند</h3>
+      <ul id="visitorList"></ul>
+      <p id="emptyVisitors" class="helper">هنوز اسمی ثبت نشده است.</p>
+      <p class="helper">فقط اسم‌ها نمایش داده می‌شوند؛ امتیاز و رتبه‌ای نداریم.</p>
+    </div>
+  </section>
 
-    <h2 class="section-title">🃏 کارت‌های مواد</h2>
-    <section id="cards" aria-label="کارت‌های بازی"></section>
+  <section class="panel">
+    <p class="instructions">یک کارت را انتخاب کن، بعد روی دستهٔ درست بزن. اگر اشتباه کنی، ویژگی آن دسته را یادآوری می‌کنیم.</p>
+    <p id="message" aria-live="polite">برای شروع، اسمت را بنویس! 🌟</p>
+    <div id="cards"></div>
 
-    <h2 class="section-title">📦 دستهٔ درست را انتخاب کن</h2>
-    <section class="columns" aria-label="دسته‌های مواد">
+    <div class="columns">
       <div class="column" data-type="جامد" role="button" tabindex="0">
-        <span class="category-icon" aria-hidden="true">🧱</span>
-        <h2>جامد</h2>
-        <p class="category-hint">شکل خودش را حفظ می‌کند</p>
-        <span class="column-count">۰ کارت</span>
+        <div class="icon">🧱</div><h2>جامد</h2>
+        <p class="hint">شکل خودش را حفظ می‌کند و جای مشخصی دارد.</p>
       </div>
-
       <div class="column" data-type="مایع" role="button" tabindex="0">
-        <span class="category-icon" aria-hidden="true">💧</span>
-        <h2>مایع</h2>
-        <p class="category-hint">شکل ظرف را می‌گیرد</p>
-        <span class="column-count">۰ کارت</span>
+        <div class="icon">💧</div><h2>مایع</h2>
+        <p class="hint">جاری می‌شود و شکل ظرف را می‌گیرد.</p>
       </div>
-
       <div class="column" data-type="گاز" role="button" tabindex="0">
-        <span class="category-icon" aria-hidden="true">🎈</span>
-        <h2>گاز</h2>
-        <p class="category-hint">در فضا پخش می‌شود</p>
-        <span class="column-count">۰ کارت</span>
+        <div class="icon">💨</div><h2>گاز</h2>
+        <p class="hint">پخش می‌شود و شکل ثابتی ندارد.</p>
       </div>
-    </section>
+    </div>
 
-    <button id="restart" type="button">🔄 بازی از نو</button>
-  </main>
+    <p><button id="restart" type="button">شروع دوباره 🔄</button></p>
+  </section>
+</main>
 
-  <script>
-    const items = [
-      { name: "چوب", type: "جامد", emoji: "🪵" },
-      { name: "کتاب", type: "جامد", emoji: "📚" },
-      { name: "میز", type: "جامد", emoji: "🪑" },
-      { name: "سیب", type: "جامد", emoji: "🍎" },
-      { name: "یخ", type: "جامد", emoji: "🧊" },
-      { name: "آبمیوه", type: "مایع", emoji: "🧃" },
-      { name: "باران", type: "مایع", emoji: "🌧️" },
-      { name: "مایع دستشویی", type: "مایع", emoji: "🧴" },
-      { name: "شیر", type: "مایع", emoji: "🥛" },
-      { name: "آب", type: "مایع", emoji: "💧" },
-      { name: "هوا", type: "گاز", emoji: "🌬️" },
-      { name: "بخار آب", type: "گاز", emoji: "☁️" }
-    ];
+<script>
+const items = [
+  {name:"سنگ", emoji:"🪨", type:"جامد"},
+  {name:"مداد", emoji:"✏️", type:"جامد"},
+  {name:"یخ", emoji:"🧊", type:"جامد"},
+  {name:"آب", emoji:"💧", type:"مایع"},
+  {name:"شیر", emoji:"🥛", type:"مایع"},
+  {name:"روغن", emoji:"🫗", type:"مایع"},
+  {name:"هوا", emoji:"🌬️", type:"گاز"},
+  {name:"بخار آب", emoji:"♨️", type:"گاز"},
+  {name:"گاز بادکنک", emoji:"🎈", type:"گاز"}
+];
 
-    const digits = "۰۱۲۳۴۵۶۷۸۹";
-    const toPersian = value =>
-      String(value).replace(/[0-9]/g, digit => digits[Number(digit)]);
+const rudeWords = [
+  "احمق", "خر", "کثافت", "بی شعور", "بی‌شعور", "گمشو",
+  "لعنتی", "عوضی", "دیوث"
+];
 
-    const cardsArea = document.querySelector("#cards");
-    const message = document.querySelector("#message");
-    const score = document.querySelector("#score");
-    const progressBar = document.querySelector("#progressBar");
-    const progressText = document.querySelector("#progressText");
-    const progressTrack = document.querySelector(".progress-track");
+const cardsArea = document.querySelector("#cards");
+const message = document.querySelector("#message");
+const welcome = document.querySelector("#welcome");
+const nameInput = document.querySelector("#playerName");
+const visitorList = document.querySelector("#visitorList");
+const emptyVisitors = document.querySelector("#emptyVisitors");
+let selectedCard = null;
+let currentPlayer = "";
 
-    let selectedCard = null;
-    let correctCount = 0;
+function getVisitors() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("materialsGameNames") || "[]");
+    return Array.isArray(saved) ? saved.filter(name => typeof name === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
-    function updateScore() {
-      const percent = Math.round(correctCount / items.length * 100);
-      score.textContent =
-        `⭐ درست: ${toPersian(correctCount)} از ${toPersian(items.length)}`;
-      progressText.textContent = `${toPersian(percent)}٪ کامل شده`;
-      progressBar.style.width = `${percent}%`;
-      progressTrack.setAttribute("aria-valuenow", correctCount);
+function renderVisitors() {
+  const names = getVisitors();
+  visitorList.replaceChildren();
+  emptyVisitors.hidden = names.length > 0;
 
-      document.querySelectorAll(".column").forEach(column => {
-        const count = column.querySelectorAll(".card").length;
-        column.querySelector(".column-count").textContent =
-          `${toPersian(count)} کارت`;
-      });
+  names.forEach(name => {
+    const li = document.createElement("li");
+    li.textContent = name;
+    visitorList.appendChild(li);
+  });
+}
+
+function animate(element, className) {
+  element.classList.remove("correct", "wrong", "shake");
+  void element.offsetWidth;
+  element.classList.add(className);
+  element.addEventListener("animationend", () => {
+    element.classList.remove(className);
+  }, {once:true});
+}
+
+document.querySelector("#nameForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = nameInput.value.trim().replace(/\s+/g, " ");
+  if (!name) {
+    welcome.textContent = "لطفاً اسمت را بنویس.";
+    return;
+  }
+
+  const normalized = name.replace(/[\s‌ـ]/g, "").toLowerCase();
+  const containsRudeWord = rudeWords.some(word =>
+    normalized.includes(word.replace(/[\s‌ـ]/g, "").toLowerCase())
+  );
+
+  if (containsRudeWord) {
+    welcome.textContent = "این اسم مناسب بازی نیست؛ لطفاً فقط یک اسم مناسب بنویس.";
+    nameInput.focus();
+    return;
+  }
+
+  currentPlayer = name;
+  welcome.textContent = `خوش آمدی، ${currentPlayer}! 🎉`;
+
+  const names = getVisitors();
+  if (!names.includes(name)) {
+    names.push(name);
+    try {
+      localStorage.setItem("materialsGameNames", JSON.stringify(names));
+    } catch {
+      welcome.textContent += " (ذخیرهٔ اسم در این مرورگر ممکن نشد.)";
     }
+  }
 
-    function chooseCard(card) {
-      if (card.dataset.done === "true") return;
+  renderVisitors();
+  startGame();
+});
 
-      if (selectedCard === card) {
-        card.classList.remove("selected");
-        selectedCard = null;
-        message.textContent = "کارت از انتخاب خارج شد. یکی دیگر را انتخاب کن.";
-        return;
-      }
+function chooseCard(card) {
+  if (!currentPlayer) {
+    message.textContent = "اول اسمت را بنویس و وارد بازی شو! 👆";
+    animate(document.querySelector("#nameForm"), "shake");
+    return;
+  }
 
-      document.querySelectorAll(".card.selected")
-        .forEach(item => item.classList.remove("selected"));
+  if (card.dataset.done === "true") return;
 
-      selectedCard = card;
-      card.classList.add("selected");
-      message.textContent = `حالا دستهٔ مناسب «${card.dataset.name}» را انتخاب کن.`;
+  if (selectedCard) selectedCard.classList.remove("selected");
+  selectedCard = card;
+  card.classList.add("selected");
+  message.textContent = `کارت «${card.dataset.name}» را انتخاب کردی. حالا دستهٔ درست را پیدا کن!`;
+}
+
+function putCardInColumn(column) {
+  if (!currentPlayer) {
+    message.textContent = "برای بازی، اول اسمت را بنویس! 👆";
+    return;
+  }
+
+  if (!selectedCard) {
+    message.textContent = "اول یکی از کارت‌ها را انتخاب کن.";
+    animate(column, "shake");
+    return;
+  }
+
+  if (selectedCard.dataset.type !== column.dataset.type) {
+    const reminders = {
+      "جامد":"جامد شکل خودش را حفظ می‌کند و جای مشخصی دارد.",
+      "مایع":"مایع جاری می‌شود و شکل ظرف را می‌گیرد.",
+      "گاز":"گاز پخش می‌شود و شکل ثابتی ندارد."
+    };
+
+    message.textContent = `اشکالی ندارد! ${reminders[selectedCard.dataset.type]} دوباره فکر کن.`;
+    animate(selectedCard, "wrong");
+    animate(column, "shake");
+    return;
+  }
+
+  const card = selectedCard;
+  column.appendChild(card);
+  card.classList.remove("selected");
+  card.dataset.done = "true";
+  selectedCard = null;
+  animate(card, "correct");
+
+  const done = document.querySelectorAll('.column .card[data-done="true"]').length;
+  message.textContent = done === items.length
+    ? `🏆 آفرین ${currentPlayer}! همهٔ مواد را درست دسته‌بندی کردی!`
+    : "درست بود! آفرین! ⭐";
+}
+
+function startGame() {
+  cardsArea.replaceChildren();
+  document.querySelectorAll(".column .card").forEach(card => card.remove());
+  selectedCard = null;
+  message.textContent = currentPlayer
+    ? `آماده‌ای ${currentPlayer}؟ یک کارت را انتخاب کن! 🌟`
+    : "برای شروع، اسمت را بنویس! 🌟";
+
+  [...items].sort(() => Math.random() - 0.5).forEach(item => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+    card.dataset.name = item.name;
+    card.dataset.type = item.type;
+    card.dataset.done = "false";
+    card.textContent = `${item.emoji} ${item.name}`;
+    card.addEventListener("click", () => chooseCard(card));
+    cardsArea.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".column").forEach(column => {
+  column.addEventListener("click", () => putCardInColumn(column));
+  column.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      putCardInColumn(column);
     }
+  });
+});
 
-    function putCardInColumn(column) {
-      if (!selectedCard) {
-        message.textContent = "اول یکی از کارت‌ها را انتخاب کن! 👆";
-        return;
-      }
-
-      if (selectedCard.dataset.type !== column.dataset.type) {
-        const hints = {
-          "جامد": "جامد شکل خودش را حفظ می‌کند.",
-          "مایع": "مایع شکل ظرف را می‌گیرد.",
-          "گاز": "گاز در فضا پخش می‌شود."
-        };
-        message.textContent =
-          `نزدیک بود! 😊 ${hints[selectedCard.dataset.type]} یک بار دیگر فکر کن.`;
-        return;
-      }
-
-      const card = selectedCard;
-      column.appendChild(card);
-      card.classList.remove("selected");
-      card.dataset.done = "true";
-      selectedCard = null;
-      correctCount++;
-      updateScore();
-
-      if (correctCount === items.length) {
-        message.textContent = "🏆 فوق‌العاده بود! همهٔ مواد را درست دسته‌بندی کردی!";
-      } else {
-        message.textContent = `آفرین! «${card.dataset.name}» را درست پیدا کردی! ⭐`;
-      }
-    }
-
-    function startGame() {
-      cardsArea.innerHTML = "";
-      document.querySelectorAll(".column .card").forEach(card => card.remove());
-
-      selectedCard = null;
-      correctCount = 0;
-      updateScore();
-      message.textContent = "یکی از کارت‌ها را انتخاب کن تا بازی شروع شود! 🌟";
-
-      const shuffled = [...items].sort(() => Math.random() - 0.5);
-
-      shuffled.forEach(item => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "card";
-        card.dataset.name = item.name;
-        card.dataset.type = item.type;
-        card.dataset.done = "false";
-
-        const emoji = document.createElement("span");
-        emoji.className = "card-emoji";
-        emoji.setAttribute("aria-hidden", "true");
-        emoji.textContent = item.emoji;
-
-        const name = document.createElement("span");
-        name.textContent = item.name;
-
-        card.append(emoji, name);
-        card.addEventListener("click", () => chooseCard(card));
-        cardsArea.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll(".column").forEach(column => {
-      column.addEventListener("click", () => putCardInColumn(column));
-
-      column.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          putCardInColumn(column);
-        }
-      });
-
-      column.addEventListener("mouseenter", () => {
-        column.classList.add("target");
-      });
-
-      column.addEventListener("mouseleave", () => {
-        column.classList.remove("target");
-      });
-    });
-
-    document.querySelector("#restart").addEventListener("click", startGame);
-    startGame();
-  </script>
+document.querySelector("#restart").addEventListener("click", startGame);
+renderVisitors();
+startGame();
+</script>
 </body>
 </html>
