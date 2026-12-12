@@ -1,258 +1,248 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>game</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بازی مواد اطراف ما</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #243047;
+      background: #f2f7ff;
+      text-align: center;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 { color: #2457a7; }
+    #message { min-height: 52px; font-weight: bold; color: #2457a7; }
+
+    #cards, .columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    #cards {
+      margin: 20px 0;
+      padding: 14px;
+      background: #fff;
+      border: 2px dashed #aac4ef;
+      border-radius: 16px;
+      min-height: 90px;
+    }
+
+    .card {
+      padding: 14px 8px;
+      background: #fff4d6;
+      border: 2px solid #f0c65c;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card.selected {
+      outline: 3px solid #4384ed;
+      background: #e7f0ff;
+    }
+
+    .column {
+      min-height: 180px;
+      padding: 12px;
+      background: white;
+      border: 3px solid #d8e2f2;
+      border-radius: 16px;
+    }
+
+    .column h2 { margin: 0 0 12px; font-size: 1.2rem; }
+    .column[data-type="جامد"] h2 { color: #8b5a2b; }
+    .column[data-type="مایع"] h2 { color: #1477b8; }
+    .column[data-type="گاز"] h2 { color: #638a20; }
+
+    .column.target {
+      background: #edf5ff;
+      border-color: #4384ed;
+    }
+
+    .column .card {
+      display: inline-block;
+      margin: 4px;
+      cursor: default;
+    }
+
+    button {
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: #2457a7;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      #cards, .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .column { min-height: 150px; }
+    }
+  </style>
 </head>
 <body>
-<p>&lt;!doctype html&gt;</p>
-<p>&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;</p>
-<p>&lt;head&gt;</p>
-<p>  &lt;meta charset=&quot;utf-8&quot;&gt;</p>
-<p>  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</p>
-<p>  &lt;title&gt;بازی مواد اطراف ما&lt;/title&gt;</p>
-<p>  &lt;style&gt;</p>
-<p>    * { box-sizing: border-box; }</p>
-<p><br></p>
-<p>    body {</p>
-<p>      margin: 0;</p>
-<p>      padding: 20px;</p>
-<p>      font-family: Tahoma, Arial, sans-serif;</p>
-<p>      color: #243047;</p>
-<p>      background: #f2f7ff;</p>
-<p>      text-align: center;</p>
-<p>    }</p>
-<p><br></p>
-<p>    main {</p>
-<p>      max-width: 900px;</p>
-<p>      margin: auto;</p>
-<p>    }</p>
-<p><br></p>
-<p>    h1 { color: #2457a7; }</p>
-<p>    #message { min-height: 52px; font-weight: bold; color: #2457a7; }</p>
-<p><br></p>
-<p>    #cards, .columns {</p>
-<p>      display: grid;</p>
-<p>      grid-template-columns: repeat(3, minmax(0, 1fr));</p>
-<p>      gap: 12px;</p>
-<p>    }</p>
-<p><br></p>
-<p>    #cards {</p>
-<p>      margin: 20px 0;</p>
-<p>      padding: 14px;</p>
-<p>      background: #fff;</p>
-<p>      border: 2px dashed #aac4ef;</p>
-<p>      border-radius: 16px;</p>
-<p>      min-height: 90px;</p>
-<p>    }</p>
-<p><br></p>
-<p>    .card {</p>
-<p>      padding: 14px 8px;</p>
-<p>      background: #fff4d6;</p>
-<p>      border: 2px solid #f0c65c;</p>
-<p>      border-radius: 12px;</p>
-<p>      font-size: 1.05rem;</p>
-<p>      font-weight: bold;</p>
-<p>      cursor: pointer;</p>
-<p>      user-select: none;</p>
-<p>    }</p>
-<p><br></p>
-<p>    .card.selected {</p>
-<p>      outline: 3px solid #4384ed;</p>
-<p>      background: #e7f0ff;</p>
-<p>    }</p>
-<p><br></p>
-<p>    .column {</p>
-<p>      min-height: 180px;</p>
-<p>      padding: 12px;</p>
-<p>      background: white;</p>
-<p>      border: 3px solid #d8e2f2;</p>
-<p>      border-radius: 16px;</p>
-<p>    }</p>
-<p><br></p>
-<p>    .column h2 { margin: 0 0 12px; font-size: 1.2rem; }</p>
-<p>    .column[data-type=&quot;جامد&quot;] h2 { color: #8b5a2b; }</p>
-<p>    .column[data-type=&quot;مایع&quot;] h2 { color: #1477b8; }</p>
-<p>    .column[data-type=&quot;گاز&quot;] h2 { color: #638a20; }</p>
-<p><br></p>
-<p>    .column.target {</p>
-<p>      background: #edf5ff;</p>
-<p>      border-color: #4384ed;</p>
-<p>    }</p>
-<p><br></p>
-<p>    .column .card {</p>
-<p>      display: inline-block;</p>
-<p>      margin: 4px;</p>
-<p>      cursor: default;</p>
-<p>    }</p>
-<p><br></p>
-<p>    button {</p>
-<p>      padding: 11px 20px;</p>
-<p>      border: 0;</p>
-<p>      border-radius: 10px;</p>
-<p>      background: #2457a7;</p>
-<p>      color: white;</p>
-<p>      font: inherit;</p>
-<p>      cursor: pointer;</p>
-<p>    }</p>
-<p><br></p>
-<p>    @media (max-width: 600px) {</p>
-<p>      body { padding: 12px; }</p>
-<p>      #cards, .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }</p>
-<p>      .column { min-height: 150px; }</p>
-<p>    }</p>
-<p>  &lt;/style&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>  &lt;main&gt;</p>
-<p>    &lt;h1&gt;مواد اطراف ما&lt;/h1&gt;</p>
-<p>    &lt;p&gt;هر کارت را انتخاب کن و بعد روی دستهٔ مناسب بزن.&lt;/p&gt;</p>
-<p>    &lt;p id=&quot;message&quot; aria-live=&quot;polite&quot;&gt;آماده‌ای؟ بازی را شروع کن!&lt;/p&gt;</p>
-<p><br></p>
-<p>    &lt;section id=&quot;cards&quot; aria-label=&quot;کارت‌های بازی&quot;&gt;&lt;/section&gt;</p>
-<p><br></p>
-<p>    &lt;section class=&quot;columns&quot; aria-label=&quot;دسته‌های مواد&quot;&gt;</p>
-<p>      &lt;div class=&quot;column&quot; data-type=&quot;جامد&quot;&gt;</p>
-<p>        &lt;h2&gt;جامد&lt;/h2&gt;</p>
-<p>      &lt;/div&gt;</p>
-<p>      &lt;div class=&quot;column&quot; data-type=&quot;مایع&quot;&gt;</p>
-<p>        &lt;h2&gt;مایع&lt;/h2&gt;</p>
-<p>      &lt;/div&gt;</p>
-<p>      &lt;div class=&quot;column&quot; data-type=&quot;گاز&quot;&gt;</p>
-<p>        &lt;h2&gt;گاز&lt;/h2&gt;</p>
-<p>      &lt;/div&gt;</p>
-<p>    &lt;/section&gt;</p>
-<p><br></p>
-<p>    &lt;p id=&quot;score&quot;&gt;درست: ۰ از ۱۲&lt;/p&gt;</p>
-<p>    &lt;button id=&quot;restart&quot; type=&quot;button&quot;&gt;شروع دوباره&lt;/button&gt;</p>
-<p>  &lt;/main&gt;</p>
-<p><br></p>
-<p>  &lt;script&gt;</p>
-<p>    const items = [</p>
-<p>      { name: &quot;چوب&quot;, type: &quot;جامد&quot; },</p>
-<p>      { name: &quot;کتاب&quot;, type: &quot;جامد&quot; },</p>
-<p>      { name: &quot;میز&quot;, type: &quot;جامد&quot; },</p>
-<p>      { name: &quot;سیب&quot;, type: &quot;جامد&quot; },</p>
-<p>      { name: &quot;یخ&quot;, type: &quot;جامد&quot; },</p>
-<p>      { name: &quot;آبمیوه&quot;, type: &quot;مایع&quot; },</p>
-<p>      { name: &quot;باران&quot;, type: &quot;مایع&quot; },</p>
-<p>      { name: &quot;مایع دستشویی&quot;, type: &quot;مایع&quot; },</p>
-<p>      { name: &quot;شیر&quot;, type: &quot;مایع&quot; },</p>
-<p>      { name: &quot;آب&quot;, type: &quot;مایع&quot; },</p>
-<p>      { name: &quot;هوا&quot;, type: &quot;گاز&quot; },</p>
-<p>      { name: &quot;بخار آب&quot;, type: &quot;گاز&quot; }</p>
-<p>    ];</p>
-<p><br></p>
-<p>    const cardsArea = document.querySelector(&quot;#cards&quot;);</p>
-<p>    const message = document.querySelector(&quot;#message&quot;);</p>
-<p>    const score = document.querySelector(&quot;#score&quot;);</p>
-<p>    let selectedCard = null;</p>
-<p>    let correctCount = 0;</p>
-<p><br></p>
-<p>    function updateScore() {</p>
-<p>      const digits = &quot;۰۱۲۳۴۵۶۷۸۹&quot;;</p>
-<p>      const toPersian = number =&gt;</p>
-<p>        String(number).replace(/[0-9]/g, digit =&gt; digits[digit]);</p>
-<p><br></p>
-<p>      score.textContent =</p>
-<p>        `درست: ${toPersian(correctCount)} از ${toPersian(items.length)}`;</p>
-<p>    }</p>
-<p><br></p>
-<p>    function hint(type) {</p>
-<p>      const hints = {</p>
-<p>        &quot;جامد&quot;: &quot;جامد شکل خودش را حفظ می‌کند و جای مشخصی دارد.&quot;,</p>
-<p>        &quot;مایع&quot;: &quot;مایع شکل ظرفش را می‌گیرد و می‌تواند جاری شود.&quot;,</p>
-<p>        &quot;گاز&quot;: &quot;گاز پخش می‌شود و شکل ثابتی ندارد.&quot;</p>
-<p>      };</p>
-<p>      return hints[type];</p>
-<p>    }</p>
-<p><br></p>
-<p>    function chooseCard(card) {</p>
-<p>      if (card.dataset.done === &quot;true&quot;) return;</p>
-<p><br></p>
-<p>      if (selectedCard === card) {</p>
-<p>        card.classList.remove(&quot;selected&quot;);</p>
-<p>        selectedCard = null;</p>
-<p>        message.textContent = &quot;کارت از انتخاب خارج شد. کارت دیگری را انتخاب کن.&quot;;</p>
-<p>        return;</p>
-<p>      }</p>
-<p><br></p>
-<p>      document.querySelectorAll(&quot;.card.selected&quot;)</p>
-<p>        .forEach(item =&gt; item.classList.remove(&quot;selected&quot;));</p>
-<p><br></p>
-<p>      selectedCard = card;</p>
-<p>      card.classList.add(&quot;selected&quot;);</p>
-<p>      message.textContent = `حالا دستهٔ مناسب «${card.textContent}» را انتخاب کن.`;</p>
-<p>    }</p>
-<p><br></p>
-<p>    function putCardInColumn(column) {</p>
-<p>      if (!selectedCard) {</p>
-<p>        message.textContent = &quot;اول یک کارت را انتخاب کن.&quot;;</p>
-<p>        return;</p>
-<p>      }</p>
-<p><br></p>
-<p>      if (selectedCard.dataset.type !== column.dataset.type) {</p>
-<p>        message.textContent =</p>
-<p>          `اشکالی نداره عزیزم! ${hint(selectedCard.dataset.type)} دوباره فکر کن.`;</p>
-<p>        return;</p>
-<p>      }</p>
-<p><br></p>
-<p>      const card = selectedCard;</p>
-<p>      column.appendChild(card);</p>
-<p>      card.classList.remove(&quot;selected&quot;);</p>
-<p>      card.dataset.done = &quot;true&quot;;</p>
-<p>      selectedCard = null;</p>
-<p>      correctCount++;</p>
-<p>      updateScore();</p>
-<p><br></p>
-<p>      message.textContent = `آفرین عزیزم! «${card.textContent}» را درست دسته‌بندی کردی.`;</p>
-<p><br></p>
-<p>      if (correctCount === items.length) {</p>
-<p>        message.textContent = &quot;آفرین! همهٔ مواد را درست دسته‌بندی کردی!&quot;;</p>
-<p>      }</p>
-<p>    }</p>
-<p><br></p>
-<p>    function startGame() {</p>
-<p>      cardsArea.innerHTML = &quot;&quot;;</p>
-<p>      document.querySelectorAll(&quot;.column .card&quot;)</p>
-<p>        .forEach(card =&gt; card.remove());</p>
-<p><br></p>
-<p>      selectedCard = null;</p>
-<p>      correctCount = 0;</p>
-<p>      updateScore();</p>
-<p>      message.textContent = &quot;آماده‌ای؟ کارت‌ها را انتخاب کن و دسته‌بندی کن!&quot;;</p>
-<p><br></p>
-<p>      const shuffledItems = [...items].sort(() =&gt; Math.random() - 0.5);</p>
-<p><br></p>
-<p>      shuffledItems.forEach(item =&gt; {</p>
-<p>        const card = document.createElement(&quot;button&quot;);</p>
-<p>        card.type = &quot;button&quot;;</p>
-<p>        card.className = &quot;card&quot;;</p>
-<p>        card.textContent = item.name;</p>
-<p>        card.dataset.type = item.type;</p>
-<p>        card.dataset.done = &quot;false&quot;;</p>
-<p>        card.addEventListener(&quot;click&quot;, () =&gt; chooseCard(card));</p>
-<p>        cardsArea.appendChild(card);</p>
-<p>      });</p>
-<p>    }</p>
-<p><br></p>
-<p>    document.querySelectorAll(&quot;.column&quot;).forEach(column =&gt; {</p>
-<p>      column.addEventListener(&quot;click&quot;, () =&gt; putCardInColumn(column));</p>
-<p><br></p>
-<p>      column.addEventListener(&quot;mouseenter&quot;, () =&gt; {</p>
-<p>        column.classList.add(&quot;target&quot;);</p>
-<p>      });</p>
-<p><br></p>
-<p>      column.addEventListener(&quot;mouseleave&quot;, () =&gt; {</p>
-<p>        column.classList.remove(&quot;target&quot;);</p>
-<p>      });</p>
-<p>    });</p>
-<p><br></p>
-<p>    document.querySelector(&quot;#restart&quot;).addEventListener(&quot;click&quot;, startGame);</p>
-<p>    startGame();</p>
-<p>  &lt;/script&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p>
+  <main>
+    <h1>مواد اطراف ما</h1>
+    <p>هر کارت را انتخاب کن و بعد روی دستهٔ مناسب بزن.</p>
+    <p id="message" aria-live="polite">آماده‌ای؟ بازی را شروع کن!</p>
+
+    <section id="cards" aria-label="کارت‌های بازی"></section>
+
+    <section class="columns" aria-label="دسته‌های مواد">
+      <div class="column" data-type="جامد">
+        <h2>جامد</h2>
+      </div>
+      <div class="column" data-type="مایع">
+        <h2>مایع</h2>
+      </div>
+      <div class="column" data-type="گاز">
+        <h2>گاز</h2>
+      </div>
+    </section>
+
+    <p id="score">درست: ۰ از ۱۲</p>
+    <button id="restart" type="button">شروع دوباره</button>
+  </main>
+
+  <script>
+    const items = [
+      { name: "چوب", type: "جامد" },
+      { name: "کتاب", type: "جامد" },
+      { name: "میز", type: "جامد" },
+      { name: "سیب", type: "جامد" },
+      { name: "یخ", type: "جامد" },
+      { name: "آبمیوه", type: "مایع" },
+      { name: "باران", type: "مایع" },
+      { name: "مایع دستشویی", type: "مایع" },
+      { name: "شیر", type: "مایع" },
+      { name: "آب", type: "مایع" },
+      { name: "هوا", type: "گاز" },
+      { name: "بخار آب", type: "گاز" }
+    ];
+
+    const cardsArea = document.querySelector("#cards");
+    const message = document.querySelector("#message");
+    const score = document.querySelector("#score");
+    let selectedCard = null;
+    let correctCount = 0;
+
+    function updateScore() {
+      const digits = "۰۱۲۳۴۵۶۷۸۹";
+      const toPersian = number =>
+        String(number).replace(/[0-9]/g, digit => digits[digit]);
+
+      score.textContent =
+        `درست: ${toPersian(correctCount)} از ${toPersian(items.length)}`;
+    }
+
+    function hint(type) {
+      const hints = {
+        "جامد": "جامد شکل خودش را حفظ می‌کند و جای مشخصی دارد.",
+        "مایع": "مایع شکل ظرفش را می‌گیرد و می‌تواند جاری شود.",
+        "گاز": "گاز پخش می‌شود و شکل ثابتی ندارد."
+      };
+      return hints[type];
+    }
+
+    function chooseCard(card) {
+      if (card.dataset.done === "true") return;
+
+      if (selectedCard === card) {
+        card.classList.remove("selected");
+        selectedCard = null;
+        message.textContent = "کارت از انتخاب خارج شد. کارت دیگری را انتخاب کن.";
+        return;
+      }
+
+      document.querySelectorAll(".card.selected")
+        .forEach(item => item.classList.remove("selected"));
+
+      selectedCard = card;
+      card.classList.add("selected");
+      message.textContent = `حالا دستهٔ مناسب «${card.textContent}» را انتخاب کن.`;
+    }
+
+    function putCardInColumn(column) {
+      if (!selectedCard) {
+        message.textContent = "اول یک کارت را انتخاب کن.";
+        return;
+      }
+
+      if (selectedCard.dataset.type !== column.dataset.type) {
+        message.textContent =
+          `اشکالی نداره عزیزم! ${hint(selectedCard.dataset.type)} دوباره فکر کن.`;
+        return;
+      }
+
+      const card = selectedCard;
+      column.appendChild(card);
+      card.classList.remove("selected");
+      card.dataset.done = "true";
+      selectedCard = null;
+      correctCount++;
+      updateScore();
+
+      message.textContent = `آفرین عزیزم! «${card.textContent}» را درست دسته‌بندی کردی.`;
+
+      if (correctCount === items.length) {
+        message.textContent = "آفرین! همهٔ مواد را درست دسته‌بندی کردی!";
+      }
+    }
+
+    function startGame() {
+      cardsArea.innerHTML = "";
+      document.querySelectorAll(".column .card")
+        .forEach(card => card.remove());
+
+      selectedCard = null;
+      correctCount = 0;
+      updateScore();
+      message.textContent = "آماده‌ای؟ کارت‌ها را انتخاب کن و دسته‌بندی کن!";
+
+      const shuffledItems = [...items].sort(() => Math.random() - 0.5);
+
+      shuffledItems.forEach(item => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        card.textContent = item.name;
+        card.dataset.type = item.type;
+        card.dataset.done = "false";
+        card.addEventListener("click", () => chooseCard(card));
+        cardsArea.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".column").forEach(column => {
+      column.addEventListener("click", () => putCardInColumn(column));
+
+      column.addEventListener("mouseenter", () => {
+        column.classList.add("target");
+      });
+
+      column.addEventListener("mouseleave", () => {
+        column.classList.remove("target");
+      });
+    });
+
+    document.querySelector("#restart").addEventListener("click", startGame);
+    startGame();
+  </script>
 </body>
 </html>
